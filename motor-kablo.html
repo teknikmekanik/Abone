@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motor Kablo ve Koruma Hesaplayıcı · Teknik Mekanik</title>
+<style>
+:root{--bg:#1e2024;--panel:#2b2d33;--line:#3e4048;--txt:#ececee;--sub:#9a9ca3;--cop:#d68c5a;--cop2:#f2be96;--ok:#7fd49a;--warn:#ff8a65}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+background:repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 2px,rgba(0,0,0,.02) 2px 5px),linear-gradient(#24262a,#1a1b1f);min-height:100vh;padding:0 16px 40px}
+.wrap{max-width:1000px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 15px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--txt);text-decoration:none}
+.logo b{border:2px solid var(--txt);padding:2px 7px}
+.logo:hover{color:var(--cop2)}
+.badge{background:linear-gradient(#f0b48a,#c97a48);color:#1c1814;font-weight:700;font-size:13px;padding:6px 14px;border-radius:20px;letter-spacing:.04em}
+h1{font:700 clamp(26px,5vw,40px)/1.15 Georgia,"Times New Roman",serif;text-align:center;margin:26px 0 6px}
+.lead{text-align:center;color:var(--cop);font-weight:700;letter-spacing:.12em;font-size:13px;margin:0}
+.rule{width:120px;height:3px;background:var(--cop);margin:14px auto 22px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h2{margin:0 0 10px;font-size:13px;letter-spacing:.1em;color:var(--cop);text-transform:uppercase}
+.card h2:not(:first-child){margin-top:18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 128px 44px;align-items:center;gap:8px;margin:7px 0}
+.row label{font-size:14px}
+.row label small{display:block;color:var(--sub);font-size:11.5px}
+.row select{grid-column:2/4}
+input,select{width:100%;background:#1c1d21;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:7px 8px;font:600 15px ui-monospace,Menlo,Consolas,monospace;text-align:right}
+select{text-align:left;font-size:13.5px}
+input:disabled{opacity:.45}
+input:focus,select:focus{outline:2px solid var(--cop);border-color:transparent}
+.u{color:var(--sub);font-size:12.5px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+@media(max-width:560px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.big div{background:#202126;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:12px;color:var(--sub)}
+.big b{display:block;font:700 22px ui-monospace,Menlo,Consolas,monospace;color:var(--cop2)}
+.big div.main{border-color:var(--cop)}
+table{width:100%;border-collapse:collapse}
+td,th{padding:6px 4px;border-bottom:1px solid #34363d;vertical-align:top}
+td.k{color:var(--sub);font-size:13.5px}
+td.v{font:700 14.5px ui-monospace,Menlo,Consolas,monospace;text-align:right;white-space:nowrap}
+td.f{font:12px ui-monospace,Menlo,Consolas,monospace;color:#7d8088;padding-top:0}
+.res h3{margin:16px 0 6px;font-size:13px;color:var(--cop2);letter-spacing:.08em;text-transform:uppercase}
+.res h3:first-child{margin-top:0}
+.tbl{overflow-x:auto}@media(max-width:520px){.tbl table{min-width:480px}}.tbl td,.tbl th{white-space:nowrap}
+.tbl table th{font-size:11.5px;color:var(--cop);text-align:right;letter-spacing:.05em}
+.tbl table th:first-child,.tbl table td:first-child{text-align:left}
+.tbl td{font:13px ui-monospace,Menlo,Consolas,monospace;text-align:right}
+.tbl tr.sel td{background:rgba(214,140,90,.14);color:var(--cop2);font-weight:700}
+.ok{color:var(--ok)}.no{color:var(--warn)}
+.msg{margin:10px 0 0;padding:10px 12px;border-left:4px solid var(--cop);background:rgba(214,140,90,.08);border-radius:0 10px 10px 0;font-size:13px;color:var(--txt)}
+.msg.w{border-color:var(--warn);background:rgba(255,138,101,.08)}
+.note{margin-top:18px;padding:14px;border:1px solid var(--warn);border-radius:12px;background:rgba(255,138,101,.06);font-size:13px;color:var(--txt)}
+.note b{color:var(--warn)}
+details{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+summary{cursor:pointer;color:var(--cop2);font-weight:700;font-size:14px}
+details p,details li{color:var(--sub);font-size:13px}
+code{font:12.5px ui-monospace,Menlo,Consolas,monospace;color:var(--cop2)}
+.btns{text-align:center;margin-top:18px}
+.btn{display:inline-block;border:1px solid var(--cop);color:var(--cop2);text-decoration:none;border-radius:10px;padding:8px 16px;font-weight:700;font-size:14px}
+.foot{margin-top:18px;text-align:center;color:var(--sub);font-size:12px}
+.foot a{color:var(--cop2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="https://www.instagram.com/teknik.mekaniktm/" target="_blank" rel="noopener" title="Instagram: @teknik.mekaniktm"><b>TM</b> TEKNİK MEKANİK</a>
+  <div class="badge">★ ABONELERE ÖZEL</div>
+</header>
+<h1>Motor Kablo ve Koruma Hesaplayıcı</h1>
+<p class="lead">AKIM · TERMİK AYARI · KONTAKTÖR · KABLO KESİTİ · GERİLİM DÜŞÜMÜ</p>
+<div class="rule"></div>
+
+<div class="grid">
+<section class="card" aria-label="Girdiler">
+  <h2>Motor</h2>
+  <div class="row"><label for="P">Motor gücü<small>3 fazlı asenkron, 4 kutup</small></label><select id="P"></select></div>
+  <div class="row"><label for="U">Şebeke gerilimi</label><input id="U" type="number" value="400" min="200" step="10"><span class="u">V</span></div>
+  <div class="row"><label for="eff">Verim<small>IE sınıfı asgari değeri veya etiket</small></label><select id="eff"><option value="IE3">IE3 asgari (IEC 60034-30-1)</option><option value="IE2">IE2 asgari (IEC 60034-30-1)</option><option value="man">Etiketten gir</option></select></div>
+  <div class="row"><label for="etaM">η (etiket)</label><input id="etaM" type="number" value="90" step="0.1" disabled><span class="u">%</span></div>
+  <div class="row"><label for="cosS">cos φ<small>tipik değer veya etiket</small></label><select id="cosS"><option value="typ">Tipik değer</option><option value="man">Etiketten gir</option></select></div>
+  <div class="row"><label for="cosM">cos φ (etiket)</label><input id="cosM" type="number" value="0.85" step="0.01" min="0.5" max="1" disabled><span class="u"></span></div>
+  <div class="row"><label for="InM">Etiket akımı<small>biliyorsan gir, hesap bunu kullanır</small></label><input id="InM" type="number" placeholder="boş" step="0.1"><span class="u">A</span></div>
+
+  <h2>Kalkış</h2>
+  <div class="row"><label for="st">Yol verme</label><select id="st"><option value="dol">Direkt (DOL)</option><option value="yd">Yıldız-üçgen</option></select></div>
+  <div class="row"><label for="kst">Kalkış akımı katı<small>Ik / In, etikette IA/IN</small></label><input id="kst" type="number" value="7" step="0.1" min="3" max="10"><span class="u">×</span></div>
+
+  <h2>Kablo</h2>
+  <div class="row"><label for="L">Kablo boyu<small>panodan motora, tek yön</small></label><input id="L" type="number" value="40" min="1" step="1"><span class="u">m</span></div>
+  <div class="row"><label for="met">Döşeme şekli</label><select id="met"><option value="E">E · kablo tavasında, açıkta</option><option value="B1">B1 · boru/kanal içinde, duvar üstü</option></select></div>
+  <div class="row"><label for="T">Ortam sıcaklığı</label><select id="T"><option>10</option><option>15</option><option>20</option><option>25</option><option selected>30</option><option>35</option><option>40</option><option>45</option><option>50</option></select></div>
+  <div class="row"><label for="grp">Yan yana devre sayısı<small>aynı tava/boruda, demet</small></label><select id="grp"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+  <div class="row"><label for="dUmax">İzin verilen ΔU<small>çalışmada</small></label><input id="dUmax" type="number" value="5" step="0.5" min="1" max="10"><span class="u">%</span></div>
+</section>
+
+<section class="card res" aria-live="polite">
+  <div class="big">
+    <div class="main"><b id="oS">–</b>kablo kesiti</div>
+    <div><b id="oIn">–</b>nominal akım</div>
+    <div><b id="oTh">–</b>termik ayarı</div>
+  </div>
+  <h3>Motor akımı</h3>
+  <table>
+    <tr><td class="k">Verim η · cos φ</td><td class="v" id="oEta">–</td></tr>
+    <tr><td class="f" colspan="2">In = P / (√3 · U · η · cos φ)</td></tr>
+    <tr><td class="k">Nominal akım In</td><td class="v" id="oIn2">–</td></tr>
+    <tr><td class="k">Kalkış akımı (direkt)</td><td class="v" id="oIst">–</td></tr>
+    <tr id="rYD"><td class="k">Kalkış akımı (yıldızda ≈ 1/3)</td><td class="v" id="oIstY">–</td></tr>
+  </table>
+  <h3>Koruma ve şalt</h3>
+  <table>
+    <tr><td class="k">Termik röle ayarı</td><td class="v" id="oTh2">–</td></tr>
+    <tr><td class="f" colspan="2" id="fTh">DOL: termik = In</td></tr>
+    <tr><td class="k">Kontaktör (AC-3) en az</td><td class="v" id="oK">–</td></tr>
+  </table>
+  <h3>Kablo seçimi</h3>
+  <table>
+    <tr><td class="k">Kablonun taşıyacağı akım</td><td class="v" id="oIc">–</td></tr>
+    <tr><td class="k">Düzeltme katsayısı (sıcaklık × grup)</td><td class="v" id="oKf">–</td></tr>
+    <tr><td class="k">Akıma göre en küçük kesit</td><td class="v" id="oSi">–</td></tr>
+    <tr><td class="k">Gerilim düşümüne göre en küçük kesit</td><td class="v" id="oSu">–</td></tr>
+    <tr><td class="k">ΔU çalışmada / kalkışta</td><td class="v" id="oDU">–</td></tr>
+  </table>
+  <div id="oMsg"></div>
+  <div class="tbl" style="margin-top:12px">
+    <table id="tab"><thead><tr><th>Kesit</th><th>Iz tablo</th><th>Iz düzeltilmiş</th><th>Akım</th><th>ΔU çalışma</th><th>ΔU kalkış</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+</div>
+
+<div class="note"><b>Uyarı:</b> Bu program ön hesap içindir. Kesit, koruma elemanı ve kısa devre dayanımı seçimi; tesisin kısa devre gücü, kablo tipi, döşeme koşulları ve yürürlükteki yönetmelik dikkate alınarak yetkin bir elektrik mühendisi tarafından yapılmalıdır. Sigorta veya motor koruma şalteri seçiminde üreticinin koordinasyon tablosu esas alınır. Teknik Mekanik, bu programın kullanımından doğan sonuçlardan sorumlu tutulamaz.</div>
+
+<details>
+  <summary>Hesap yöntemi ve kabuller</summary>
+  <ul>
+    <li><b>Akım:</b> <code>In = P·1000 / (√3·U·η·cosφ)</code>. Verim için IEC 60034-30-1 50 Hz, 4 kutup asgari değerleri kullanılır. cos φ değerleri standart değil, tipik katalog ortalamasıdır; motor etiketindeki değeri girmek her zaman daha doğrudur. Etiket akımı girilirse hesap doğrudan onu kullanır.</li>
+    <li><b>Termik:</b> Direkt yol vermede termik röle motor etiket akımına ayarlanır. Yıldız-üçgende röle üçgen devresinin içinde (sargı hattında) ise <code>In/√3 ≈ 0,58·In</code> değerine ayarlanır; ana ve üçgen kontaktör de 0,58·In görür. Röle şebeke hattındaysa In değerine ayarlanır.</li>
+    <li><b>Kablo akım taşıma kapasitesi:</b> IEC 60364-5-52, PVC yalıtımlı bakır, 3 yüklü iletken; B1 (boru içinde) ve E (çok damarlı kablo, tavada açıkta) yöntemleri. Ortam sıcaklığı katsayıları PVC için, gruplama katsayıları demet halinde döşeme içindir (en ihtiyatlı satır).</li>
+    <li><b>Yıldız-üçgen kablosu:</b> Motora 2 ayrı kablo gider, her biri <code>In/√3</code> taşır. Gerilim düşümü çalışmada her fazda iki iletken paralel kabul edilerek yaklaşık hesaplanır.</li>
+    <li><b>Gerilim düşümü:</b> <code>ΔU% = √3·I·L·(R·cosφ + X·sinφ) / U · 100</code>, R = 0,0237 Ω·mm²/m / S (sıcak iletken), X = 0,08 mΩ/m; bu değerler Schneider Electrical Installation Guide gerilim düşümü tablosunu (Fig. G30) birebir verir. Kalkışta cos φ = 0,35 alınır. Hesap yalnızca bu kablodaki düşümdür; panoya kadar olan düşüm ayrıca eklenmelidir. Kalkıştaki düşüm motorun kalkabilmesi için ayrıca değerlendirilmelidir; tipik pratikte %10–15 üstü sorun çıkarabilir.</li>
+    <li><b>Sınırlar:</b> Kesitler 1,5–120 mm² arasıdır. Daha büyük güçlerde paralel kablo veya özel hesap gerekir. Frekans çeviricili sürüşler, harmonikler ve kısa devre dayanım kontrolü bu programın kapsamında değildir.</li>
+  </ul>
+</details>
+
+<div class="btns"><a class="btn" href="https://www.instagram.com/teknik.mekaniktm/" target="_blank" rel="noopener">Instagram: @teknik.mekaniktm</a></div>
+<div class="foot">© Teknik Mekanik · <a href="https://www.instagram.com/teknik.mekaniktm/" target="_blank" rel="noopener">@teknik.mekaniktm</a> · abonelerine özeldir, lütfen abone olmayanlarla paylaşmayın.</div>
+</div>
+
+<script>
+(function(){
+// IEC 60034-30-1, 50 Hz, 4 kutup asgari verim (%)
+var KW  =[0.75,1.1,1.5,2.2,3,4,5.5,7.5,11,15,18.5,22,30,37,45,55,75,90,110];
+var IE3 =[82.5,84.1,85.3,86.7,87.7,88.6,89.6,90.4,91.4,92.1,92.6,93.0,93.6,93.9,94.2,94.6,95.0,95.2,95.4];
+var IE2 =[79.6,81.4,82.8,84.3,85.5,86.6,87.7,88.7,89.8,90.6,91.2,91.6,92.3,92.7,93.1,93.5,94.0,94.2,94.5];
+// tipik cos φ (4 kutup, tam yük) — katalog ortalaması, etiket değeri tercih edilmeli
+var COS =[0.75,0.77,0.79,0.81,0.82,0.82,0.84,0.84,0.85,0.85,0.86,0.86,0.86,0.87,0.87,0.87,0.88,0.88,0.89];
+// IEC 60364-5-52, PVC, bakır, 3 yüklü iletken (A)
+var S   =[1.5,2.5,4,6,10,16,25,35,50,70,95,120];
+var IZ  ={B1:[15.5,21,28,36,50,68,89,110,134,171,207,239], E:[18.5,25,34,43,60,80,101,126,153,196,238,276]};
+var KT  ={10:1.22,15:1.17,20:1.12,25:1.08,30:1.00,35:0.94,40:0.87,45:0.79,50:0.71};
+var KG  ={1:1.00,2:0.80,3:0.70,4:0.65,5:0.60,6:0.57};
+var RHO=0.0237, XL=0.00008;
+var $=function(id){return document.getElementById(id);};
+var sel=$('P');
+KW.forEach(function(k,i){var o=document.createElement('option');o.value=i;o.textContent=String(k).replace('.',',')+' kW';if(k===11)o.selected=true;sel.appendChild(o);});
+function tr(x,d){return x.toFixed(d).replace('.',',');}
+function dU(I,L,Sx,cos,U){var sin=Math.sqrt(1-cos*cos);return Math.sqrt(3)*I*L*(RHO/Sx*cos+XL*sin)/U*100;}
+function calc(){
+  var i=+sel.value, P=KW[i], U=+$('U').value||400;
+  var em=$('eff').value; $('etaM').disabled=(em!=='man');
+  var eta=(em==='IE3'?IE3[i]:em==='IE2'?IE2[i]:(+$('etaM').value||90))/100;
+  var cm=$('cosS').value; $('cosM').disabled=(cm!=='man');
+  var cos=cm==='typ'?COS[i]:(+$('cosM').value||0.85);
+  var InM=parseFloat($('InM').value);
+  var In=(InM>0)?InM:P*1000/(Math.sqrt(3)*U*eta*cos);
+  var yd=$('st').value==='yd', k=+$('kst').value||7, L=+$('L').value||1;
+  var met=$('met').value, kf=KT[$('T').value]*KG[$('grp').value], lim=+$('dUmax').value||5;
+  var Ic=yd?In/Math.sqrt(3):In;
+  var Ist=k*In;
+  // seçim
+  var iI=-1,iU=-1,rows='';
+  for(var j=0;j<S.length;j++){
+    var Izc=IZ[met][j]*kf;
+    var run=yd?dU(In,L,2*S[j],cos,U):dU(In,L,S[j],cos,U);
+    var st=yd?dU(Ist/3,L,S[j],0.35,U):dU(Ist,L,S[j],0.35,U);
+    if(iI<0&&Izc>=Ic)iI=j;
+    if(iU<0&&run<=lim)iU=j;
+    rows+='<tr data-j="'+j+'"><td>'+tr(S[j],S[j]%1?1:0)+' mm²</td><td>'+String(IZ[met][j]).replace('.',',')+'</td><td>'+tr(Izc,1)+'</td><td class="'+(Izc>=Ic?'ok':'no')+'">'+(Izc>=Ic?'uygun':'yetersiz')+'</td><td class="'+(run<=lim?'ok':'no')+'">'+tr(run,2)+' %</td><td>'+tr(st,1)+' %</td></tr>';
+  }
+  $('tab').tBodies[0].innerHTML=rows;
+  var jsel=(iI<0||iU<0)?-1:Math.max(iI,iU);
+  var nc=yd?'2 × 3 × ':'3 × ';
+  $('oIn').textContent=tr(In,1)+' A'; $('oIn2').textContent=tr(In,1)+' A'+(InM>0?' (etiket)':'');
+  $('oEta').textContent=(InM>0?'—':tr(eta*100,1)+' % · '+tr(cos,2));
+  $('oIst').textContent='≈ '+tr(Ist,0)+' A';
+  $('rYD').style.display=yd?'':'none'; $('oIstY').textContent='≈ '+tr(Ist/3,0)+' A';
+  var th=yd?In/Math.sqrt(3):In;
+  $('oTh').textContent=tr(th,1)+' A'; $('oTh2').textContent=tr(th,1)+' A';
+  $('fTh').textContent=yd?'Yıldız-üçgen, röle sargı hattında: termik = In / √3':'Direkt yol verme: termik = In';
+  $('oK').innerHTML=yd?('ana/üçgen ≥ '+tr(In/Math.sqrt(3),1)+' A<br>yıldız ≥ '+tr(In/3,1)+' A'):('≥ '+tr(In,1)+' A');
+  $('oIc').textContent=(yd?'her kablo ':'')+tr(Ic,1)+' A';
+  $('oKf').textContent=tr(kf,2);
+  $('oSi').textContent=iI<0?'tablo dışı':tr(S[iI],S[iI]%1?1:0)+' mm²';
+  $('oSu').textContent=iU<0?'tablo dışı':tr(S[iU],S[iU]%1?1:0)+' mm²';
+  var msg='';
+  if(jsel<0){
+    $('oS').textContent='> 120'; $('oDU').textContent='–';
+    msg='<div class="msg w">120 mm² yetmiyor. Paralel kablo, daha kısa güzergâh veya özel hesap gerekir.</div>';
+  }else{
+    var run=yd?dU(In,L,2*S[jsel],cos,U):dU(In,L,S[jsel],cos,U), st=yd?dU(Ist/3,L,S[jsel],0.35,U):dU(Ist,L,S[jsel],0.35,U);
+    $('oS').textContent=tr(S[jsel],S[jsel]%1?1:0)+' mm²';
+    $('oDU').textContent=tr(run,2)+' % / '+tr(st,1)+' %';
+    var gov=(iU>iI)?'Kesiti <b>gerilim düşümü</b> belirledi; kablo boyu kısalırsa daha ince kesit yetebilir.':'Kesiti <b>akım taşıma kapasitesi</b> belirledi.';
+    msg='<div class="msg">Öneri: <b>'+nc+tr(S[jsel],S[jsel]%1?1:0)+' mm²</b> + koruma iletkeni, PVC yalıtımlı bakır. '+gov+'</div>';
+    if(st>15)msg+='<div class="msg w">Kalkışta gerilim düşümü %15\'in üzerinde. Motor ağır yükte kalkmakta zorlanabilir; kesiti büyütmeyi veya yumuşak yol vermeyi değerlendir.</div>';
+    if(yd)msg+='<div class="msg">Yıldız-üçgen için motor etiketinde <b>400 V Δ</b> (ör. 400/690 V) yazmalıdır. 230/400 V etiketli motor 400 V şebekede yıldız-üçgen ile çalıştırılamaz.</div>';
+    var rr=$('tab').tBodies[0].rows[jsel]; if(rr)rr.className='sel';
+  }
+  $('oMsg').innerHTML=msg;
+}
+['P','U','eff','etaM','cosS','cosM','InM','st','kst','L','met','T','grp','dUmax'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc);});
+calc();
+})();
+</script>
+</body>
+</html>
